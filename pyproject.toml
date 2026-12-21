@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "owordlist"
+version = "1.0"
+description = "Hybrid intelligent wordlist engine for authorized password-audit labs — builds candidate passwords from a target OSINT profile via seed collection, leet / case / affix mutations, keyword combinations, keyboard walks and a Markov model, with a pluggable rule engine, deduplication (memory / bloom) and text / gzip / hashcat writers; includes profile-strength and wordlist analysis plus merge / filter utilities"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "GPL-3.0" }
+authors = [{ name = "khaled.s.haddad" }]
+keywords = ["wordlist", "password", "osint", "mutation", "markov", "hashcat", "pentest", "lab", "owlsec"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://owlsec.org"
+
+[project.scripts]
+OWordlist = "owordlist.entry_point:main"
+
+[tool.setuptools]
+packages = ["owordlist"]

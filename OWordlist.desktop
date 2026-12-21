@@ -1,0 +1,14 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OWordlist
+GenericName=Wordlist Engine
+Comment=Lab-oriented custom wordlist generator from target profiling and pattern permutations
+Exec=x-terminal-emulator -e bash -c "sudo /usr/bin/OWordlist; echo; read -n1 -r -p 'Press any key to close...'"
+Icon=/usr/share/icons/Owl.png
+Terminal=false
+Categories=OPass;
+Keywords=OWordlist;owlsec;wordlist;password;lab;OPass;
+StartupNotify=true

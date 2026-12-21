@@ -1,93 +1,96 @@
-# 🦉 OWordlist
+<h1 align="center">🦉 OWordlist</h1>
+
+<p align="center"><b>Hybrid Intelligent Wordlist Engine</b><br/>
+OSINT profile · seeds · mutations · combos · keyboard walks · Markov · rules · dedup · hashcat</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0c10?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Category-OPass-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/License-Source_by_2027-red?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Part%20of-OwlSec%20Toolkit-7b5ea7?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Version-1.0-cyan?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-OPass-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
-> **OWordlist** — Hybrid Intelligent Wordlist Engine
+<p align="center"><a href="https://owlsec.org"><b>owlsec.org</b></a></p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Use only on systems you own or have explicit written permission to test. Unauthorised use is illegal.
-
----
+> ⚠️ **AUTHORISED LAB USE ONLY.** OWordlist generates candidate wordlists for
+> password-strength auditing of systems and accounts you own or are explicitly
+> authorised to test. You are solely responsible for how you use it.
 
 ## 📌 Overview
 
+OWordlist builds **targeted candidate wordlists** from a profile of a target —
+the kind of personal facts people actually base passwords on (names, dates,
+places, pets, teams, keywords …). It collects **seeds** from that profile, then
+expands them with **leet** substitutions, **case** and **title** variants,
+reverse/double transforms, **numeric and special affixes**, **padding** and
+**keyboard walks**, combines keywords, and can layer a **Markov** model trained
+on the seeds — all driven by a pluggable **rule engine**.
 
-OWordlist is a targeted wordlist generator and manager for authorized password-auditing engagements. It builds custom wordlists from profile inputs, applies mutation and leetspeak rules, and merges, filters and deduplicates existing lists. It runs offline so audit material never leaves the host.
+Generation streams through a chosen **deduplicator** (in-memory or a Bloom
+filter for huge runs) to a **writer** (plain text, gzip, or hashcat format),
+honouring length and count limits. It also **analyses** a target profile's
+strength and an existing wordlist's composition, and offers **merge** and
+**filter** utilities, with per-run **generation statistics**.
 
----
+## 💭 Why I built this
+
+Generic wordlists are enormous and still miss the one password that actually
+matters, because real passwords are personal — a kid's name and a birth year,
+the dog plus a `!`. For an authorised audit I wanted an engine that starts from
+what I know about the target and expands it the way people actually mangle
+passwords, while staying streaming-friendly (bloom dedup, gzip/hashcat output)
+so it scales without eating all my RAM.
 
 ## ✨ Features
 
+- **OSINT profile** — rich field set, loadable/savable JSON profiles
+- **Seeds** — profile + keyword seed collection, keyboard-walk seeds
+- **Mutations** — leet (partial/full), case/title, reverse/double, affixes, padding
+- **Combos** — keyword combination generation
+- **Markov** — optional Markov-chain candidate generation
+- **Rule engine** — pluggable transformation rules
+- **Dedup** — in-memory or Bloom-filter deduplication
+- **Writers** — plain text, gzip, hashcat format
+- **Analysis** — profile-strength scoring and wordlist composition analysis
+- **Utilities** — merge and filter existing wordlists; generation statistics
+- Interactive menu and full CLI, with an offline self-test
 
-- Custom wordlist generation from profile keywords and patterns
-- Mutation rules (case, leetspeak, affixes, year/number suffixes)
-- Merge, filter, sort and deduplicate existing wordlists
-- Length and complexity constraints to shape output
-- Offline operation for sensitive audit material
-- Structured export of generated lists, with a --self-test mode
+## 📥 Install
 
----
+```bash
+git clone https://github.com/owlsecx/OWordlist.git
+cd OWordlist
+pip install .           # installs the `OWordlist` command
+# or: python3 -m owordlist
+```
 
-## ⚙️ Requirements
-
-- **Linux**
-- **No Python installation needed** — runs as a standalone executable
-
----
+Pure standard library — no third-party dependencies.
 
 ## 🚀 Usage
 
-
 ```bash
-./OWordlist
-./OWordlist --self-test
-./OWordlist --help
+OWordlist                                   # interactive menu
+OWordlist --first-name alex --birth-year 1995 --pet-name rex -o wl.txt
+OWordlist --profile target.json --markov --format hashcat -o wl.hc
+OWordlist --keywords acme,london --max-words 500000 --dedup bloom -o wl.txt
+OWordlist --analyze existing.txt            # analyse a wordlist
+OWordlist --version
 ```
 
----
+## 🗂️ Project layout
+
+A Python package (`owordlist/`): `colours`, `ui`, `fields`, `profile`,
+`transforms`, `rules`, `seeds`, `mutations`, `combos`, `markov`, `dedup`,
+`writers`, `generation`, `analysis`, `interactive`, `help_text`, `menu`, `cli`,
+`selftest` and `entry_point`.
 
 ## 📦 Part of OwlSec Toolkit
 
-This tool is part of the **OwlSec** suite — a collection of 275+ security and privacy tools.
-
-🔗 [owlsec.org](https://owlsec.org)
-
----
+275+ original security and privacy tools — [owlsec.org](https://owlsec.org).
 
 ## ©️ License
 
-© 2026 Owlsec LLC. All rights reserved — source will be published by 1 January 2027.
-
-*Tools are distributed as pre-built executables until their source is published, by 1 January 2027 at the latest.*
-
----
-
-## 🔍 Verification & Transparency
-
-This tool is a pre-built executable until its source is published. These files let you see exactly what is inside it,
-without the source:
-
-- [`SBOM.cdx.json`](SBOM.cdx.json) — CycloneDX inventory: SHA-256 of this
-  binary, bundled CPython version, and every bundled library with its exact
-  version and license. Feed it to Grype, Trivy or Dependency-Track to audit
-  our dependencies for CVEs yourself.
-- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) — the full license text
-  of every third-party component, extracted from this binary.
-
-**No telemetry, no analytics, no licence check-in.** This tool does not phone
-home. Verify that claim yourself:
-
-```bash
-sudo strace -f -e trace=network ./OWordlist --help   # watch every network call
-firejail --net=none ./OWordlist --help               # deny the network entirely
-```
-
-Release signing, GPL compliance and vulnerability reporting:
-[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+© 2026 Khaled.s.Haddad / Owlsec LLC — [GNU GPL-3.0](LICENSE).
