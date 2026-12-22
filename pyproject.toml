@@ -8,7 +8,7 @@ version = "1.0"
 description = "Hybrid intelligent wordlist engine for authorized password-audit labs — builds candidate passwords from a target OSINT profile via seed collection, leet / case / affix mutations, keyword combinations, keyboard walks and a Markov model, with a pluggable rule engine, deduplication (memory / bloom) and text / gzip / hashcat writers; includes profile-strength and wordlist analysis plus merge / filter utilities"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "GPL-3.0" }
+license = { text = "GPL-3.0-only" }
 authors = [{ name = "khaled.s.haddad" }]
 keywords = ["wordlist", "password", "osint", "mutation", "markov", "hashcat", "pentest", "lab", "owlsec"]
 classifiers = [
