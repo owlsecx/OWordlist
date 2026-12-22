@@ -3,6 +3,7 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
+dependencies = ["cryptography"]
 name = "owordlist"
 version = "1.0"
 description = "Hybrid intelligent wordlist engine for authorized password-audit labs — builds candidate passwords from a target OSINT profile via seed collection, leet / case / affix mutations, keyword combinations, keyboard walks and a Markov model, with a pluggable rule engine, deduplication (memory / bloom) and text / gzip / hashcat writers; includes profile-strength and wordlist analysis plus merge / filter utilities"

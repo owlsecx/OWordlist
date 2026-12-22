@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import json
+from .protected_json import read_private, write_private
 from pathlib import Path
 
 from .fields import FIELDS
@@ -60,13 +60,12 @@ class TargetProfile:
         }
 
     def save(self, path: str) -> None:
-        Path(path).write_text(json.dumps(self.to_dict(), indent=2, ensure_ascii=False),
-                              encoding="utf-8")
+        write_private(path, self.to_dict())
         ok(f"Profile saved → {path}")
 
     def load(self, path: str) -> bool:
         try:
-            obj = json.loads(Path(path).read_text(encoding="utf-8"))
+            obj = read_private(path)
             self.name           = obj.get("name", "")
             self.created_at     = obj.get("created_at", "")
             self.data           = obj.get("data", self.data)
