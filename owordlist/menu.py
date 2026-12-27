@@ -6,6 +6,7 @@ import sys
 from .colours import C, color
 from .help_text import show_help
 from .interactive import module_analyze_wordlist, module_custom_rules_editor, module_filter_wordlist, module_load_profile, module_merge_wordlists, module_new_wordlist, module_show_last_stats
+from .preview import module_preview_wordlist
 from .ui import banner, clear, err, now_str, pause
 
 def main_menu() -> None:
@@ -25,6 +26,7 @@ def main_menu() -> None:
             ("6", "Filter          ", "Filter a wordlist by rules",               C.YELLOW),
             ("7", "Rule Tester     ", "Test custom rule mutations interactively", C.MAGENTA),
             ("8", "Stats           ", "View last generation statistics",          C.DIM + C.WHITE),
+            ("9", "Preview         ", "Dry-run: estimate size + sample, no file",  C.GREEN),
         ]
         for num, name, desc, clr in items:
             print("  " + color(f"[{num}]", clr) + "  " +
@@ -65,6 +67,8 @@ def main_menu() -> None:
             module_custom_rules_editor(); pause()
         elif choice == "8":
             clear(); banner(); module_show_last_stats(); pause()
+        elif choice == "9":
+            module_preview_wordlist(); pause()
         else:
             err("Invalid option. Type H for help.")
             pause()

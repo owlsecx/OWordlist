@@ -8,7 +8,7 @@ OSINT profile · seeds · mutations · combos · keyboard walks · Markov · rul
   <img src="https://img.shields.io/badge/Category-OPass-0a0a0a?style=flat-square&labelColor=b30000" alt="Category OPass"/>
   <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000" alt="License GPL-3.0-only"/>
   <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Python 3.8+"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 2.0.0"/>
 </p>
 
 <p align="center"><a href="https://owlsec.org"><b>owlsec.org</b></a></p>
@@ -56,6 +56,7 @@ so it scales without eating all my RAM.
 - **Writers** — plain text, gzip, hashcat format
 - **Analysis** — profile-strength scoring and wordlist composition analysis
 - **Utilities** — merge and filter existing wordlists; generation statistics
+- **Preview / dry-run** — estimate the total candidate count and show sample lines without writing a file (`--preview [N]`)
 - Interactive menu and full CLI, with an offline self-test
 
 ## 📥 Install
@@ -77,6 +78,7 @@ OWordlist --first-name alex --birth-year 1995 --pet-name rex -o wl.txt
 OWordlist --profile target.json --markov --format hashcat -o wl.hc
 OWordlist --keywords acme,london --max-words 500000 --dedup bloom -o wl.txt
 OWordlist --analyze existing.txt            # analyse a wordlist
+OWordlist --first-name alex --birth-year 1995 --preview 20   # dry-run: estimate + samples
 OWordlist --version
 ```
 

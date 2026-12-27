@@ -5,7 +5,7 @@ from .colours import C, color
 def show_help() -> None:
     print()
     print(color("╔" + "═" * 70 + "╗", C.CYAN))
-    header = "         OWordlist v1.0 — Help & Usage"
+    header = "         OWordlist v2.0.0 — Help & Usage"
     print(color("║", C.CYAN) +
           color(header + " " * (70 - len(header)), C.BOLD + C.WHITE) +
           color("║", C.CYAN))

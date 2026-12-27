@@ -16,7 +16,7 @@ def banner() -> None:
  ╚██████╔╝╚███╔███╔╝╚██████╔╝██║  ██║██████╔╝███████╗██║███████║   ██║
   ╚═════╝  ╚══╝╚══╝  ╚═════╝ ╚═╝  ╚═╝╚═════╝ ╚══════╝╚═╝╚══════╝   ╚═╝
 """, C.CYAN))
-    print(color("    Hybrid Intelligent Wordlist Engine  v1.0", C.MAGENTA + C.BOLD))
+    print(color("    Hybrid Intelligent Wordlist Engine  v2.0.0", C.MAGENTA + C.BOLD))
     print(color("  OSINT · Smart Mutations · Markov · Rules · Hashcat · CLI", C.WHITE))
     print()
     print(

@@ -8,6 +8,7 @@ from .analysis import analyze_wordlist
 from .fields import FIELDS
 from .generation import run_generation
 from .menu import main_menu
+from .preview import preview_generation, render_preview
 from .profile import TargetProfile
 from .selftest import run_self_test
 
@@ -60,6 +61,10 @@ def cli_mode(args: argparse.Namespace) -> None:
         print("[✘] No data provided. Use --profile or field arguments.", file=sys.stderr)
         sys.exit(1)
 
+    if getattr(args, "preview", None) is not None:
+        render_preview(preview_generation(profile, sample=max(1, args.preview)))
+        return
+
     stats = run_generation(profile)
     print(f"\n[✔] Done — {stats.total_written:,} words → {profile.output_path}")
     print(f"    Duration: {stats.duration_s:.2f}s | Rate: {int(stats.rate()):,} w/s")
@@ -72,7 +77,7 @@ def cli_mode(args: argparse.Namespace) -> None:
 def _build_arg_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="owordlist",
-        description="OWordlist v1.0 — Hybrid Intelligent Wordlist Engine",
+        description="OWordlist v2.0.0 — Hybrid Intelligent Wordlist Engine",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
@@ -96,8 +101,10 @@ Examples:
     p.add_argument("--no-numbers",   action="store_true")
     p.add_argument("--no-special",   action="store_true")
     p.add_argument("--no-combos",    action="store_true")
+    p.add_argument("--preview",      nargs="?", type=int, const=20, metavar="N",
+                   help="Dry-run: estimate total candidates + show N samples (no file written)")
     p.add_argument("--analyze",      metavar="FILE", help="Analyze an existing wordlist")
-    p.add_argument("--version",      action="version", version="OWordlist v1.0 — owlsec.org")
+    p.add_argument("--version",      action="version", version="OWordlist v2.0.0 — owlsec.org")
     p.add_argument("--self-test",    action="store_true", help="Run offline self-test and exit")
     p.add_argument("--lab",          action="store_true", help="Acknowledge lab/authorized wordlist generation")
 
@@ -124,6 +131,7 @@ def main() -> None:
     # Detect CLI mode: any OSINT field or --profile was passed
     is_cli = bool(
         args.profile or args.keywords or args.output or
+        getattr(args, "preview", None) is not None or
         any(getattr(args, k, None) for k, _ in FIELDS)
     )
 
