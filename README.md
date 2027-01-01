@@ -8,14 +8,18 @@ OSINT profile · seeds · mutations · combos · keyboard walks · Markov · rul
   <img src="https://img.shields.io/badge/Category-OPass-0a0a0a?style=flat-square&labelColor=b30000" alt="Category OPass"/>
   <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000" alt="License GPL-3.0-only"/>
   <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Python 3.8+"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000" alt="OwlSec Toolkit"/>
   <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 2.0.0"/>
 </p>
 
-<p align="center"><a href="https://owlsec.org"><b>owlsec.org</b></a></p>
+<p align="center">
+  <a href="https://github.com/owlsecx/OWordlist/releases/tag/v2.0.0"><b>⬇️ Download v2.0.0</b></a> ·
+  <a href="https://owlsec.org"><b>owlsec.org</b></a>
+</p>
 
 ---
 
-> ⚠️ **AUTHORISED LAB USE ONLY.** OWordlist generates candidate wordlists for
+> ⚠️ **AUTHORISED USE ONLY** OWordlist generates candidate wordlists for
 > password-strength auditing of systems and accounts you own or are explicitly
 > authorised to test. You are solely responsible for how you use it.
 
@@ -58,6 +62,12 @@ so it scales without eating all my RAM.
 - **Utilities** — merge and filter existing wordlists; generation statistics
 - **Preview / dry-run** — estimate the total candidate count and show sample lines without writing a file (`--preview [N]`)
 - Interactive menu and full CLI, with an offline self-test
+
+## ⚙️ Requirements
+
+- **OS:** Linux (Debian / Owl OS / Ubuntu / Kali / Arch)
+- **Python:** 3.8+
+- **Python packages:** `cryptography`
 
 ## 📥 Install
 
